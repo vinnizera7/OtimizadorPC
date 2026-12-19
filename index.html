@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'" />
+  <title>OtimizadorPC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">⚡</div>
+      <div><b>OTIMIZADOR</b><small>PC PRO</small></div>
+    </div>
+    <div class="nav-title">Principal</div>
+    <nav>
+      <button class="nav active" data-page="painel">⌂ Painel</button>
+      <button class="nav" data-page="limpeza">🗑 Limpeza</button>
+      <button class="nav" data-page="memoria">▦ Memória & Processos</button>
+      <button class="nav" data-page="energia">⚡ Energia</button>
+      <button class="nav" data-page="ajustes">⚙ Ajustes</button>
+      <button class="nav" data-page="servicos">▣ Serviços</button>
+      <button class="nav" data-page="inicializacao">⏻ Inicialização</button>
+    </nav>
+    <div class="profile">
+      <div class="avatar">O</div>
+      <div><b>Usuário</b><small id="uptime-side">—</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb">OTIMIZADOR PC › <span id="crumb">PAINEL</span></div>
+      <div class="chips">
+        <span class="chip">Windows leve</span>
+        <span class="chip">Jogo em prioridade</span>
+        <span class="chip">Boost automático</span>
+      </div>
+      <div class="status"><span class="dot"></span> Boost ativo</div>
+    </header>
+
+    <!-- PAINEL -->
+    <section class="page active" id="page-painel">
+      <h1>Boa tarde, <span class="accent">usuário</span>.</h1>
+      <div class="grid">
+        <div class="col">
+          <div class="card" id="card-cpu">
+            <div class="card-title">Processador</div>
+            <div class="cpu-row">
+              <div class="chip-cpu">CPU</div>
+              <div class="rings">
+                <div class="ring-mini"><b id="cpu-carga">—</b><small>uso</small></div>
+                <div class="ring-mini"><b id="cpu-temp">—</b><small>temp</small></div>
+              </div>
+            </div>
+            <div class="card-name" id="cpu-nome">—</div>
+            <div class="card-sub" id="cpu-sub">—</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Memória</div>
+            <div class="big"><span id="ram-pct">—</span>%</div>
+            <div class="card-sub"><span id="ram-em-uso">—</span> em uso de <span id="ram-total">—</span></div>
+            <div class="bar"><div id="ram-bar"></div></div>
+            <button class="btn-primary" id="btn-ram">Liberar memória</button>
+          </div>
+        </div>
+
+        <div class="center">
+          <div class="score-wrap">
+            <svg viewBox="0 0 300 300" class="score-svg">
+              <defs>
+                <linearGradient id="g" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#22d3ee"/>
+                  <stop offset="100%" stop-color="#3b82f6"/>
+                </linearGradient>
+              </defs>
+              <circle cx="150" cy="150" r="118" class="ring-bg"/>
+              <circle cx="150" cy="150" r="118" class="ring-fg" id="score-ring"/>
+            </svg>
+            <div class="score-text">
+              <small>PONTUAÇÃO DE OTIMIZAÇÃO</small>
+              <b><span id="score">—</span><i>%</i></b>
+              <span class="badge" id="score-badge">Analisando</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card">
+            <div class="card-title">Placa de vídeo</div>
+            <div class="card-name" id="gpu-nome">—</div>
+            <div class="gpu-stats">
+              <div><b id="gpu-uso">—</b><small>uso</small></div>
+              <div><b id="gpu-temp">—</b><small>temp</small></div>
+              <div><b id="gpu-clock">—</b><small>MHz</small></div>
+            </div>
+            <div class="card-sub">VRAM: <span id="gpu-vram">—</span></div>
+          </div>
+          <div class="card">
+            <div class="card-title">Armazenamento <span class="muted">C:</span></div>
+            <div class="card-name" id="disco-nome">—</div>
+            <div class="big small"><span id="disco-pct">—</span>%</div>
+            <div class="card-sub"><span id="disco-livre">—</span> livres de <span id="disco-total">—</span> GB</div>
+            <div class="bar"><div id="disco-bar"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="boost-wrap">
+        <div class="boost-opts" id="boost-opts"></div>
+        <button class="btn-boost" id="btn-boost">⚡ BOOST COMPLETO</button>
+      </div>
+      <div class="log" id="log"></div>
+    </section>
+
+    <!-- PÁGINAS SECUNDÁRIAS -->
+    <section class="page" id="page-limpeza">
+      <div class="list">
+        <div class="row"><div><b>Arquivos temporários</b><small>Apaga as pastas Temp do usuário e do Windows.</small></div><button class="btn-primary" data-act="temp">Limpar</button></div>
+        <div class="row"><div><b>Esvaziar lixeira</b><small>Remove definitivamente o conteúdo da Lixeira.</small></div><button class="btn-primary" data-act="lixeira">Esvaziar</button></div>
+        <div class="row"><div><b>Cache DNS</b><small>Limpa o cache de DNS.</small></div><button class="btn-primary" data-act="dns">Limpar DNS</button></div>
+        <div class="row"><div><b>Ponto de restauração</b><small>Cria um ponto antes de grandes mudanças.</small></div><button class="btn-primary" data-act="ponto">Criar ponto</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-memoria">
+      <div class="row"><div><b>Liberar memória RAM</b><small>Esvazia o conjunto de trabalho dos processos. Os apps continuam abertos.</small></div><button class="btn-primary" data-act="ram">Liberar RAM</button></div>
+      <div class="list-head"><b>Maiores consumidores de memória</b><button class="btn-ghost" id="btn-procs">Atualizar</button></div>
+      <div class="list" id="proc-list"></div>
+    </section>
+
+    <section class="page" id="page-energia">
+      <div class="list">
+        <div class="row"><div><b>Alto desempenho</b><small>Mantém a CPU em velocidade máxima. Consome mais energia.</small></div><button class="btn-primary" data-act="planoAlto">Ativar</button></div>
+        <div class="row"><div><b>Equilibrado</b><small>Padrão do Windows.</small></div><button class="btn-ghost" data-act="planoEquilibrado">Ativar</button></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-ajustes">
+      <div class="list-head"><b>Ajustes reversíveis</b><button class="btn-ghost" id="btn-undo-all">↩ Desfazer todos</button></div>
+      <div class="list" id="tweak-list"></div>
+    </section>
+
+    <section class="page" id="page-servicos">
+      <div class="list" id="svc-list"></div>
+    </section>
+
+    <section class="page" id="page-inicializacao">
+      <div class="list-head"><b>Programas que abrem com o Windows</b>
+        <div><button class="btn-ghost" id="btn-init-refresh">Atualizar</button>
+        <button class="btn-ghost" id="btn-init-restore">↩ Restaurar</button>
+        <button class="btn-danger" id="btn-init-off">Desativar selecionados</button></div>
+      </div>
+      <div class="list" id="init-list"></div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

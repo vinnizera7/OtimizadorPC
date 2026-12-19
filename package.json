@@ -1,0 +1,38 @@
+{
+  "name": "otimizadorpc",
+  "version": "1.0.0",
+  "description": "Otimização completa para Windows com painel em tempo real",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable"
+  },
+  "dependencies": {
+    "systeminformation": "^5.22.11"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.otimizadorpc.app",
+    "productName": "OtimizadorPC",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "monitor.js",
+      "optimizer.js",
+      "renderer/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable",
+      "artifactName": "OtimizadorPC.exe",
+      "requestedExecutionLevel": "requireAdministrator"
+    }
+  }
+}
